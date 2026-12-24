@@ -104,7 +104,7 @@ export async function getDayRoutes(dayId: string) {
 export async function getTripTravelers(tripId: string) {
   const { data, error } = await supabase
     .from('trip_travelers')
-    .select('traveler_profiles(*)')
+    .select('traveler_profiles(id, full_name, nickname, traveler_key, role_label, personality)')
     .eq('trip_id', tripId)
 
   if (error) {

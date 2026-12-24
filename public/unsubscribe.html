@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Unsubscribe | Oukala Journeys</title>
+  <link rel="icon" href="/icon.svg" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #080808; color: #F0EBE3; font-family: 'DM Sans', system-ui, sans-serif;
+           min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center; }
+    main { max-width: 420px; }
+    h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.2; }
+    p { color: #C8C2BA; line-height: 1.6; margin-top: 12px; }
+    button { margin-top: 28px; min-height: 48px; padding: 0 28px; border: 0; border-radius: 6px;
+             background: #C4A35A; color: #080808; font: inherit; font-weight: 500; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #F0EBE3; outline-offset: 3px; }
+    a { color: #C4A35A; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="title" tabindex="-1" aria-live="polite">Stop trip updates?</h1>
+    <p id="detail">You won&rsquo;t get any more emails or alerts for this trip.</p>
+    <button id="go" type="button">Unsubscribe</button>
+    <p><a href="https://oukalajourney.com">Go to Oukala Journeys</a></p>
+  </main>
+  <script>
+    // A button, not an automatic call: mail scanners open links and would unsubscribe people.
+    const SUPABASE_URL = 'https://khxrhpjmperubjdqxrxq.supabase.co';
+    const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtoeHJocGptcGVydWJqZHF4cnhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1NjI5MDMsImV4cCI6MjA5MDEzODkwM30.JiZ97I5FX3bigVn5EfMsb6f2w26WrJQq3Ny3R6BUJ90';
+    const token = new URLSearchParams(location.search).get('token');
+    const title = document.getElementById('title');
+    const detail = document.getElementById('detail');
+    const go = document.getElementById('go');
+    const say = (t, d) => { title.textContent = t; detail.textContent = d; title.focus(); };
+
+    if (!token) {
+      go.remove();
+      say('This link is incomplete', 'Open the unsubscribe link from your most recent trip email.');
+    }
+
+    go.addEventListener('click', async () => {
+      go.disabled = true;
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/joie_unsubscribe', {
+          method: 'POST',
+          headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_token: token })
+        });
+        if (!res.ok) throw new Error(res.status);
+        go.remove();
+        // The server gives the same answer whether or not the link matched.
+        say('Request received', 'If this link was still active, you won\u2019t get any more updates for this trip.');
+      } catch (_) {
+        go.disabled = false;
+        say('That didn\u2019t work', 'You may still get updates. Check your connection and try again.');
+      }
+    });
+  </script>
+</body>
+</html>

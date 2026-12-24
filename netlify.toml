@@ -51,6 +51,13 @@
   to     = "/follow.html"
   status = 200
 
+# ── Unsubscribe link in follower emails (/unsubscribe?token=...) ─────────────
+
+[[redirects]]
+  from   = "/unsubscribe"
+  to     = "/unsubscribe.html"
+  status = 200
+
 # ── Browser favicon fallback ─────────────────────────────────────────────────
 # Browsers request /favicon.ico automatically even when <link rel="icon"> is
 # set. Serve icon.svg in its place so DevTools doesn't log a 404.

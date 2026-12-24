@@ -48,7 +48,7 @@ export default function FollowerRegistrationForm({ tripId, tripSlug, tripTitle, 
             notify_arrivals: true,
             notify_challenges: false,
           })
-          .select('id, unsubscribe_token')
+          .select('id')
           .single()
 
         if (insertErr) throw new Error(insertErr.message)
