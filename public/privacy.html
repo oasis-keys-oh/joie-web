@@ -18,6 +18,9 @@
     a:hover { text-decoration: underline; }
     .logo { font-size: 1.5rem; font-weight: 700; color: #c9a84c; letter-spacing: 0.15em; margin-bottom: 48px; display: block; }
     hr { border: none; border-top: 1px solid #2a2318; margin: 40px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 0 0 14px; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid #2a2318; color: #c8bda8; }
+    th { color: #e8e0d0; }
     footer { margin-top: 60px; font-size: 0.8rem; color: #5a4e3a; }
   </style>
 </head>
@@ -25,66 +28,97 @@
   <div class="container">
     <a href="https://oukalajourney.com" class="logo">CAVÉ</a>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: April 27, 2026</p>
+    <p class="updated">Last updated: December 28, 2026</p>
 
-    <p>Oukala IP Holdco LLC ("we", "our", or "us") operates the Cavé mobile application (the "App"). This Privacy Policy explains how we collect, use, and protect your information when you use our App.</p>
+    <p>Oukala IP Holdco LLC ("we", "our", or "us"), operates the Cavé app for iPhone and iPad (the "App"). This policy explains what we collect, why, who receives it, and the choices you have. It describes version 26.12.22 and later; earlier versions may not have every control described here.</p>
 
     <h2>Information We Collect</h2>
-    <p>We collect the following types of information:</p>
     <ul>
-      <li><strong>Account information:</strong> Your name, email address, and authentication credentials when you create an account.</li>
-      <li><strong>Wine collection data:</strong> Information you enter about your wine collection, including bottle names, vintages, tasting notes, and cellar locations.</li>
-      <li><strong>Usage data:</strong> How you interact with the App, including features used and session duration, collected via PostHog analytics.</li>
-      <li><strong>Device information:</strong> Device type, operating system version, and crash reports collected via Sentry error tracking.</li>
-      <li><strong>Photos:</strong> Wine label photos you choose to capture or upload. These are stored securely and associated only with your account.</li>
+      <li><strong>Account:</strong> your email address and name. If you sign in with Apple or Google we receive an account identifier, your email (Apple lets you hide it) and, where provided, your name and basic profile.</li>
+      <li><strong>Your cellar:</strong> wines, bottles, storage places, dates, prices and values you enter, open bottles, ratings, tasting notes, guided tastings, wish list, wine club deliveries, bake-offs, preferences and shared cellars.</li>
+      <li><strong>People you add:</strong> names, birthdays, anniversaries, likes and notes you type about friends, and the bottles you gave them. Only add what you are comfortable storing.</li>
+      <li><strong>Photos:</strong> pictures of labels, bottles, wine lists, wine shelves and receipts that you take or choose, and your profile picture. See Your Photos below.</li>
+      <li><strong>Receipts:</strong> store, ticket number, date, items, quantities and prices read from a receipt photo. We do not ask for card details, but your photo may show them, so cover them first.</li>
+      <li><strong>Location:</strong> only if you allow it, your approximate position (about one kilometre), used to get local weather. We do not store it.</li>
+      <li><strong>Purchases:</strong> whether you have Cavé Premium. Apple handles payment; we never receive your card.</li>
+      <li><strong>Usage and diagnostics:</strong> features used, app opens, device and system details, crash and performance reports, linked to your account ID.</li>
+      <li><strong>Notifications:</strong> reminders are scheduled on your device. We keep a record of each one (its type, the wine, when it was due, and whether it was tapped, dismissed, ignored or acted on) and your settings, so that we send fewer and more useful ones.</li>
     </ul>
 
-    <h2>How We Use Your Information</h2>
+    <h2>How We Use It</h2>
     <ul>
-      <li>To provide and improve the App's features, including AI-powered sommelier recommendations.</li>
-      <li>To sync your wine collection across your devices.</li>
-      <li>To send you notifications about your cellar (drink windows, temperature alerts) if you opt in.</li>
-      <li>To diagnose and fix technical issues.</li>
-      <li>To understand how the App is used so we can improve it.</li>
+      <li>To run the App and keep your cellar available when you sign in.</li>
+      <li>To identify wines, read receipts, answer questions and suggest bottles.</li>
+      <li>To send the reminders you have turned on.</li>
+      <li>To manage your subscription and free limits.</li>
+      <li>To find and fix faults, protect the service and understand which features are used.</li>
     </ul>
 
-    <h2>AI Features (Margaux)</h2>
-    <p>Cavé includes an AI sommelier feature powered by Anthropic's Claude API. When you interact with Margaux, your messages and relevant collection context are sent to Anthropic's servers to generate responses. We do not store your conversation history beyond your current session unless you explicitly save it. Anthropic's privacy policy governs their handling of this data.</p>
-
-    <h2>Data Sharing</h2>
-    <p>We do not sell your personal information. We share data only with:</p>
+    <h2>AI Features</h2>
+    <p>The App asks your permission before it sends anything to an AI service. If you allow it:</p>
     <ul>
-      <li><strong>Supabase:</strong> Our database and authentication provider, used to store your account and collection data securely.</li>
-      <li><strong>Anthropic:</strong> To power AI sommelier features (message content only, no personal profile data).</li>
-      <li><strong>PostHog:</strong> Anonymised usage analytics to improve the App.</li>
-      <li><strong>Sentry:</strong> Error reporting to help us fix crashes.</li>
+      <li><strong>Anthropic</strong> (the Claude AI) receives photos of labels, wine lists, wine shelves and receipts to read them, and what you type to or choose in Margaux (such as a dish or an occasion), the pairing tool, Gift Advisor and Party Planner, including any description of a gift recipient or dietary notes. Where needed it also receives your cellar list: wine names and vintages, with grape, type, region, number of bottles, status, drinking window and, for gift ideas, estimated value.</li>
+      <li><strong>API4AI</strong>, reached through RapidAPI, may receive a front label photo to recognise it.</li>
     </ul>
-    <p>All service providers are bound by data processing agreements and are prohibited from using your data for their own purposes.</p>
+    <p>You can turn AI features off in Profile; you can still add wine by hand. AI answers can be wrong.</p>
+
+    <h2>Who Receives Data</h2>
+    <p>We do not sell your personal information and we do not use it for advertising or tracking.</p>
+    <table>
+      <tr><th>Provider</th><th>Purpose</th><th>Data</th></tr>
+      <tr><td>Supabase (United States)</td><td>Database, sign-in, file storage</td><td>Account and content</td></tr>
+      <tr><td>Anthropic</td><td>AI answers and photo reading</td><td>As described above</td></tr>
+      <tr><td>API4AI, RapidAPI</td><td>Label recognition</td><td>Front label photo</td></tr>
+      <tr><td>Grapeminds; Wine Explorer and Wine Pair (RapidAPI)</td><td>Wine details and price estimates</td><td>Wine name, vintage</td></tr>
+      <tr><td>Open Food Facts</td><td>Barcode lookup, from your device</td><td>Barcode, IP address</td></tr>
+      <tr><td>OpenStreetMap Nominatim</td><td>Winery map</td><td>Producer name, region</td></tr>
+      <tr><td>Apple</td><td>Sign-in, purchases, weather</td><td>Sign-in data, approximate position</td></tr>
+      <tr><td>Google</td><td>Google sign-in</td><td>Sign-in data and device identifiers</td></tr>
+      <tr><td>PostHog (United States)</td><td>Usage analytics</td><td>Usage events, account ID, device identifier</td></tr>
+      <tr><td>Sentry</td><td>Crash and performance reports</td><td>Diagnostics, account ID</td></tr>
+    </table>
+    <p>If you choose a search on Vivino, Google or Google Lens, your browser sends that service the wine name or, for Lens, a link to the photo. If you join or share a cellar, its members can see its contents. We may also disclose information where the law requires it.</p>
+
+    <h2>Your Photos</h2>
+    <p>Your wine, bottle and label photos and your profile picture are stored online at web addresses (links). <strong>Anyone who has the exact link to a picture can open it, without signing in.</strong> The App does not let other users browse or list your stored files. For wine list and shelf scans we keep the words that were read, not the photo. People you share a cellar with can see its photos, and if you search a photo with Google Lens, Google receives its link. Do not photograph anything you would not want seen by someone who obtains the link.</p>
+
+    <h2>Shared Wine Catalogue</h2>
+    <p>Facts about a wine that come from a scan or from a correction you make (such as name, producer, vintage, region, grapes, alcohol, drinking window and label text) may be added to a catalogue shared by everyone who uses the App. Your name, photos, prices paid, ratings, notes and cellar are not shown to other users through it. These catalogue facts can remain after you delete your account.</p>
 
     <h2>Data Retention</h2>
-    <p>We retain your data for as long as your account is active. If you delete your account, we will delete your personal data within 30 days, except where we are required to retain it by law.</p>
+    <p>We keep your account and content while your account exists.</p>
+    <p>Our providers also hold some copies: usage analytics (PostHog), crash and performance reports (Sentry), requests sent to AI and label recognition services (Anthropic, API4AI and RapidAPI) and database backups (Supabase). They keep these for the periods set by their own terms and our account settings with them. To ask about a particular one, write to <a href="mailto:privacy@oukalaipholdco.com">privacy@oukalaipholdco.com</a>.</p>
 
-    <h2>Your Rights</h2>
-    <p>Depending on your location, you may have the right to:</p>
+    <h2>Deleting Your Data</h2>
+    <p>In the App, open Profile and choose Delete Account.</p>
     <ul>
-      <li>Access, correct, or delete your personal data</li>
-      <li>Export your data in a portable format</li>
-      <li>Opt out of analytics tracking</li>
-      <li>Request that we stop processing your data</li>
+      <li><strong>Delete my Cavé data</strong> removes your cellar, bottles, photos, tasting notes, wish list and Cavé preferences, and keeps your Oukala sign-in.</li>
+      <li><strong>Delete my entire Oukala account</strong> removes your sign-in and your data in every Oukala app. Shared trips and cellars stay with their other members.</li>
     </ul>
-    <p>To exercise any of these rights, contact us at <a href="mailto:privacy@oukalaipholdco.com">privacy@oukalaipholdco.com</a>.</p>
+    <p>Deletion starts right away and cannot be undone. Copies held by our providers are kept as described above. Deleting does not cancel a subscription: cancel it in the Settings app under your name, then Subscriptions.</p>
+
+    <h2>Your Choices and Rights</h2>
+    <ul>
+      <li>Turn AI features or usage analytics off in Profile. Crash reports are still sent when analytics is off.</li>
+      <li>Choose which reminders you get in the App, and change camera, photo, location and notification permissions in iOS Settings.</li>
+      <li>Export your cellar list as a PDF from the App.</li>
+      <li>Depending on where you live, you may ask to access, correct, delete or receive your data, object to or restrict processing, withdraw consent, or complain to your data protection authority.</li>
+    </ul>
+    <p>To exercise a right, contact <a href="mailto:privacy@oukalaipholdco.com">privacy@oukalaipholdco.com</a>.</p>
+
+    <h2>International Transfers</h2>
+    <p>We process data in the United States. If you use the App from another country, your data is sent to and stored in the United States.</p>
 
     <h2>Security</h2>
-    <p>We use industry-standard security measures including encrypted data transmission (TLS), secure cloud storage, and row-level security to protect your data. However, no method of transmission over the internet is 100% secure.</p>
+    <p>We use encrypted transmission (TLS) and access rules that limit who can read your data. Stored pictures are the exception described under Your Photos: anyone with the exact link can open them. No method of transmission or storage is completely secure.</p>
 
-    <h2>Children's Privacy</h2>
-    <p>Cavé is not directed at children under 17 years of age. We do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us and we will delete it.</p>
+    <h2>Age</h2>
+    <p>Cavé is for adults of legal drinking age and is rated 18+. It is not directed at children, and we do not knowingly collect their information. If you believe a child has given us personal information, contact us and we will delete it.</p>
 
     <h2>Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. We will notify you of significant changes by updating the date at the top of this page. Your continued use of the App after changes constitutes acceptance of the updated policy.</p>
+    <p>We may update this policy. We will change the date above and, for significant changes, tell you in the App or by email.</p>
 
     <h2>Contact Us</h2>
-    <p>If you have questions about this Privacy Policy or your data, please contact us:</p>
     <p>
       <strong>Oukala IP Holdco LLC</strong><br>
       Email: <a href="mailto:privacy@oukalaipholdco.com">privacy@oukalaipholdco.com</a><br>
