@@ -10,7 +10,8 @@ import { createHash } from 'node:crypto'
 export const dynamic = 'force-dynamic'
 
 const APP_STORE_URL = 'https://apps.apple.com/us/app/id6762651533'
-const INVITE_BASE = 'https://oukalajourney.com/cave/invite/'
+// The app's own scheme: Safari keeps a same-domain https link in the browser.
+const APP_INVITE = 'cave://invite/'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 // The only script on the page. It reveals the copy button, so that without
@@ -104,7 +105,8 @@ function invite(token: string): string {
 <a class="primary" href="${APP_STORE_URL}" rel="noreferrer">Get Cavé</a>
 <div class="open">
 <p>Already have it, or just installed it?</p>
-<p><a href="${INVITE_BASE}${token}" rel="noreferrer">Open the invite</a></p>
+<p><a href="${APP_INVITE}${token}">Open the invite</a></p>
+<p>Nothing opened? Copy the code, then choose I have an invite in Cavé.</p>
 </div>
 <div class="invite">
 <p>Or copy your invite code</p>
@@ -127,7 +129,7 @@ const INVALID = page(
 
 export function GET(_request: Request, { params }: { params: { token?: string[] } }) {
   const segments = params.token ?? []
-  const token = segments.length === 1 && UUID.test(segments[0]) ? segments[0] : null
+  const token = segments.length === 1 && UUID.test(segments[0]) ? segments[0].toLowerCase() : null
 
   return new Response(token ? invite(token) : INVALID, {
     status: token ? 200 : 404,
