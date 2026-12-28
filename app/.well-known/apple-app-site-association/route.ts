@@ -8,6 +8,10 @@ const AASA = {
         appID: 'KX3A47ZKUZ.com.oasiskeys.joie',
         paths: ['/join/*'],
       },
+      {
+        appID: 'KX3A47ZKUZ.com.oasiskeys.cave',
+        paths: ['/cave/invite/*'],
+      },
     ],
   },
 }

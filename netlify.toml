@@ -8,6 +8,14 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
+# ── Universal Links (Joie and Cavé) ──────────────────────────────────────────
+# The file has no extension, so Netlify would otherwise send it as text/plain.
+
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"
+
 # ── Clean URL rewrites for static HTML files in /public ──────────────────────
 # These serve intake/success/cancel/cave/privacy/support without the .html extension
 
